@@ -1,3 +1,5 @@
 # Private: CV contains personal phone number (see AGENTS.md)
 *.pdf
 .DS_Store
+# Exception: portfolio PDFs are meant to be public
+!portfolio/*.pdf

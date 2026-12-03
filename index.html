@@ -124,6 +124,24 @@
     .info-grid h3 { margin: 0 0 8px; font-size: 1rem; color: var(--navy); }
     .info-grid p { margin: 0; }
 
+    /* Portfolio */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card.project { margin: 0; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .project .thumb {
+      display: block; aspect-ratio: 16 / 9; background: var(--columbia-soft);
+      border-bottom: 1px solid var(--line); overflow: hidden;
+    }
+    .project .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .project .thumb.diagram { display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .project .thumb.diagram svg { width: 100%; height: 100%; color: var(--navy); }
+    .project .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .project h3 { margin: 0; font-size: 1.1rem; }
+    .project .kicker { margin: 0; color: var(--navy); font-weight: 600; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+    .project p { margin: 0; }
+    .project .chips { margin-top: auto; padding-top: 6px; }
+    .project .more { font-weight: 600; text-decoration: none; }
+    .project .more:hover { text-decoration: underline; }
+
     footer { padding: 40px 0 56px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); margin-top: 24px; }
     footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
@@ -132,7 +150,7 @@
       .hero .wrap { grid-template-columns: 1fr; gap: 20px; text-align: left; }
       .hero img { width: 120px; height: 120px; border-width: 4px; }
       .tiles { grid-template-columns: repeat(2, 1fr); }
-      .info-grid { grid-template-columns: 1fr; }
+      .info-grid, .projects { grid-template-columns: 1fr; }
       .meta { text-align: left; }
       .brand { display: none; }
       .wrap { padding: 0 16px; }
@@ -149,6 +167,7 @@
         <ul>
           <li><a href="#education">Education</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
           <li><a href="#additional">Additional Info</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -290,6 +309,62 @@
             </ul>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="block" id="portfolio">
+      <div class="wrap">
+        <h2>Portfolio</h2>
+        <div class="projects">
+          <article class="card project">
+            <a class="thumb" href="portfolio/gen-ai-ecosystem.pdf" target="_blank" rel="noopener" aria-label="Open the Gen AI ecosystem slide (PDF)">
+              <img src="portfolio/gen-ai-ecosystem.jpg" alt="One-page slide mapping supplier investments in OpenAI and Anthropic against each lab's chip and cloud purchase commitments, for Nvidia, Amazon, Microsoft, Google and AMD" loading="lazy" width="960" height="540">
+            </a>
+            <div class="body">
+              <p class="kicker">Columbia Business School · Generative AI for Business</p>
+              <h3>The Gen AI money loop</h3>
+              <p>A one-page analysis of how chip and cloud suppliers are investing in the AI labs that buy their infrastructure. It maps what Nvidia, Amazon, Microsoft, Google and AMD have put into OpenAI and Anthropic against what each lab has committed to buy back from them. Equity, conditional investment, purchase commitments and guarantees are kept separate, because they are not the same thing.</p>
+              <p><a class="more" href="portfolio/gen-ai-ecosystem.pdf" target="_blank" rel="noopener">View the slide (PDF) →</a></p>
+              <div class="chips">
+                <span class="chip">Market analysis</span>
+                <span class="chip">SEC filings</span>
+                <span class="chip">Data storytelling</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="thumb diagram" aria-hidden="true">
+              <svg viewBox="0 0 400 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">
+                <rect x="14" y="58" width="96" height="64" rx="12"/>
+                <text x="62" y="86" text-anchor="middle" fill="currentColor" stroke="none">Job links</text>
+                <text x="62" y="106" text-anchor="middle" fill="currentColor" stroke="none" font-weight="400" font-size="13">+ resume</text>
+                <path d="M114 90h40m-8-7 8 7-8 7"/>
+                <rect x="158" y="58" width="96" height="64" rx="12"/>
+                <text x="206" y="86" text-anchor="middle" fill="currentColor" stroke="none">AI agent</text>
+                <text x="206" y="106" text-anchor="middle" fill="currentColor" stroke="none" font-weight="400" font-size="13">research + fit</text>
+                <path d="M258 90h40m-8-7 8 7-8 7"/>
+                <rect x="302" y="58" width="84" height="64" rx="12"/>
+                <text x="344" y="86" text-anchor="middle" fill="currentColor" stroke="none">Tracker</text>
+                <text x="344" y="106" text-anchor="middle" fill="currentColor" stroke="none" font-weight="400" font-size="13">ranked</text>
+                <path d="M206 54V30H62v24" stroke-dasharray="4 6"/>
+                <text x="134" y="22" text-anchor="middle" fill="currentColor" stroke="none" font-weight="400" font-size="13">re-runs when files change</text>
+              </svg>
+            </div>
+            <div class="body">
+              <p class="kicker">Personal build</p>
+              <h3>PM Role Tracker</h3>
+              <p>An automated tracker for my product management job search. When I drop job links, saved postings or a new resume into a folder, a background job runs an AI agent that reads each posting, scores how well it fits my resume, finds recent company news with sources, and drafts role-specific interview questions. It then rebuilds a single page with every role ranked by how urgently it needs action.</p>
+              <div class="chips">
+                <span class="chip">Claude Code</span>
+                <span class="chip">Shell scripting</span>
+                <span class="chip">Prompt design</span>
+                <span class="chip">Automation</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
